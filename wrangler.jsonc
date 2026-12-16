@@ -1,12 +1,18 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "varo-website",
+  "main": "src/worker.js",
   "compatibility_date": "2026-05-18",
   "observability": {
     "enabled": true
   },
   "assets": {
-    "directory": "."
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "CALENDAR_ID": "primary"
   },
   "compatibility_flags": [
     "nodejs_compat"

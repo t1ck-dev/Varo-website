@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Varo | Custom AI systems for South African businesses</title>
+<meta name="description" content="Watch the demo, then book a free 30-minute call. Varo builds custom AI systems that answer your WhatsApps, send your quotes and keep your records." />
+<meta name="theme-color" content="#07070B" />
+<meta property="og:title" content="Varo | Hire a system, not another salary" />
+<meta property="og:description" content="Custom AI systems for South African businesses. Watch the demo and book a free call." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307070B'/%3E%3Cpath d='M18 4L8 18H15L12 28L24 14H17L21 4H18Z' fill='%2300E5A0'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#07070B;--bg2:#0B0B12;--surface:#101018;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);
+  --text:#F3F4F7;--soft:#C4C7D2;--muted:#8B8FA0;--accent:#00E5A0;--accent2:#5B8CFF;--danger:#FF6B6B;
+  --r:22px;--ease:cubic-bezier(.2,.7,.2,1)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img,svg,iframe{display:block;max-width:100%}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* atmosphere */
+.aurora{position:fixed;inset:-20vh -10vw auto;height:110vh;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(40% 35% at 25% 20%,rgba(0,229,160,.18),transparent 70%),
+   radial-gradient(35% 30% at 80% 10%,rgba(91,140,255,.16),transparent 70%),
+   radial-gradient(30% 30% at 60% 55%,rgba(0,229,160,.07),transparent 70%);
+  filter:blur(20px);animation:drift 18s var(--ease) infinite alternate}
+@keyframes drift{to{transform:translate3d(0,4vh,0) scale(1.06)}}
+.grid{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 20%,transparent 75%)}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);background:rgba(7,7,11,.6);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.scrolled{border-bottom-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:.28em;font-size:15px}
+.logo svg{width:18px;height:24px}
+.nav-links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+.nav-links a{text-decoration:none;transition:color .2s}.nav-links a:hover{color:var(--text)}
+.btn{--h:48px;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:var(--h);padding:0 22px;border-radius:999px;border:0;font:600 15px/1 Inter,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s var(--ease),box-shadow .3s,filter .2s;white-space:nowrap}
+.btn-primary{background:var(--accent);color:#04120D;box-shadow:0 0 0 1px rgba(0,229,160,.4),0 10px 40px -10px rgba(0,229,160,.6)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 0 0 1px rgba(0,229,160,.6),0 16px 50px -10px rgba(0,229,160,.8)}
+.btn-ghost{background:rgba(255,255,255,.04);color:var(--text);box-shadow:inset 0 0 0 1px var(--line2)}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.btn-sm{--h:40px;padding:0 18px;font-size:14px}
+.btn .arrow{transition:transform .2s var(--ease)}.btn:hover .arrow{transform:translateX(3px)}
+
+/* hero */
+.hero{padding:72px 0 40px;text-align:center}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:999px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line2);font-size:13px;color:var(--soft)}
+.pill b{background:rgba(0,229,160,.14);color:var(--accent);font-weight:600;border-radius:999px;padding:3px 9px;font-size:12px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(0,229,160,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(0,229,160,0)}100%{box-shadow:0 0 0 0 rgba(0,229,160,0)}}
+h1{font-size:clamp(42px,7.4vw,96px);line-height:.98;letter-spacing:-.045em;font-weight:800;margin:26px auto 22px;max-width:14ch}
+h1 .serif{font-size:1.08em;background:linear-gradient(100deg,#fff 10%,var(--accent) 55%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.lede{font-size:clamp(17px,2vw,20px);color:var(--soft);max-width:620px;margin:0 auto 34px}
+.hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* video */
+.stage{position:relative;margin:56px auto 0;max-width:980px;perspective:1600px}
+.frame{position:relative;border-radius:26px;padding:1px;background:conic-gradient(from var(--a,0deg),rgba(0,229,160,.9),rgba(91,140,255,.5),rgba(255,255,255,.08) 40%,rgba(255,255,255,.08) 60%,rgba(0,229,160,.9));animation:spin 8s linear infinite;transform:rotateX(var(--tilt,10deg));transform-origin:50% 0;transition:transform .8s var(--ease);box-shadow:0 60px 120px -40px rgba(0,229,160,.35),0 30px 80px -20px rgba(0,0,0,.8)}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.screen{position:relative;border-radius:25px;overflow:hidden;background:#05050A;aspect-ratio:16/9}
+.chrome{position:absolute;inset:0 0 auto;height:38px;display:flex;align-items:center;gap:7px;padding:0 16px;background:linear-gradient(#0E0E16,#0A0A11);border-bottom:1px solid var(--line);z-index:2}
+.chrome i{width:10px;height:10px;border-radius:50%;background:#2A2A36}
+.chrome span{margin-left:12px;font-size:12px;color:var(--muted)}
+.poster{position:absolute;inset:38px 0 0;display:grid;place-items:center;cursor:pointer;border:0;width:100%;background:
+  radial-gradient(60% 70% at 50% 40%,rgba(0,229,160,.16),transparent 70%),
+  linear-gradient(180deg,#0A0A12,#05050A);color:var(--text);font:inherit}
+.poster::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(ellipse at center,#000,transparent 70%);opacity:.6}
+.play{position:relative;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#04120D;box-shadow:0 0 0 14px rgba(0,229,160,.12),0 0 0 30px rgba(0,229,160,.05),0 20px 60px rgba(0,229,160,.5);transition:transform .3s var(--ease)}
+.poster:hover .play{transform:scale(1.07)}
+.play svg{width:30px;height:30px;margin-left:4px}
+.poster-cap{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:14px;color:var(--soft)}
+.poster-cap b{color:var(--text)}
+.screen iframe{position:absolute;inset:38px 0 0;width:100%;height:calc(100% - 38px);border:0}
+.float{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(16,16,24,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px var(--line2),0 20px 40px rgba(0,0,0,.5);font-size:13px;text-align:left;animation:bob 6s ease-in-out infinite}
+.float small{display:block;color:var(--muted);font-size:11px}
+.float .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(0,229,160,.14);color:var(--accent);flex:0 0 30px}
+.f1{left:-40px;top:22%}.f2{right:-36px;top:48%;animation-delay:-3s}.f3{left:8%;bottom:-26px;animation-delay:-1.5s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+
+/* niches marquee */
+.niches{margin:90px 0 0;text-align:center}
+.niches p{font-size:13px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin:0 0 18px}
+.marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.track{display:flex;gap:48px;width:max-content;animation:scroll 36s linear infinite}
+.track span{font-size:clamp(20px,2.6vw,28px);font-weight:600;color:#5E6274;white-space:nowrap;display:flex;align-items:center;gap:48px}
+.track span::after{content:"";width:6px;height:6px;border-radius:50%;background:#2C2E3A}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* sections */
+section.block{padding:120px 0 0}
+.kicker{font-size:13px;color:var(--accent);font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin:0 0 14px}
+h2{font-size:clamp(32px,4.6vw,56px);line-height:1.04;letter-spacing:-.035em;margin:0 0 18px;font-weight:800;max-width:18ch}
+h2 .serif{color:var(--accent)}
+.sub{color:var(--soft);font-size:18px;max-width:560px;margin:0}
+.split{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+
+/* console */
+.console{border-radius:var(--r);background:linear-gradient(180deg,#0E0E16,#09090F);box-shadow:inset 0 0 0 1px var(--line2),0 40px 80px -30px rgba(0,0,0,.8);overflow:hidden;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.console-top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);color:var(--muted);font-family:Inter,sans-serif;font-size:12px}
+.live{display:flex;align-items:center;gap:8px;color:var(--accent)}
+.feed{height:320px;overflow:hidden;padding:14px 16px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;mask-image:linear-gradient(transparent,#000 30%)}
+.ev{display:grid;grid-template-columns:48px 88px 1fr;gap:10px;opacity:0;transform:translateY(8px);animation:in .5s var(--ease) forwards}
+.ev time{color:#5E6274}.ev b{font-weight:600}
+.ev .who{color:var(--accent)}.ev .who.b{color:var(--accent2)}.ev .who.c{color:#FFB86B}
+.ev span{color:var(--soft)}
+@keyframes in{to{opacity:1;transform:none}}
+.note{font-size:12px;color:var(--muted);margin:12px 2px 0}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.card{position:relative;border-radius:var(--r);padding:28px;background:rgba(255,255,255,.025);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;isolation:isolate}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .3s;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(0,229,160,.12),transparent 50%)}
+.card:hover::before{opacity:1}
+.num{font:400 54px/1 "Instrument Serif",Georgia,serif;font-style:italic;color:var(--accent);margin-bottom:22px}
+.card h3{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
+.card p{color:var(--muted);margin:0;font-size:15px}
+
+/* pricing */
+.price-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px;margin-top:48px}
+.price{border-radius:var(--r);padding:30px;background:rgba(255,255,255,.025);box-shadow:inset 0 0 0 1px var(--line)}
+.price.hl{background:linear-gradient(160deg,rgba(0,229,160,.14),rgba(0,229,160,.02) 60%);box-shadow:inset 0 0 0 1px rgba(0,229,160,.35)}
+.price small{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.12em}
+.amt{font-size:46px;font-weight:800;letter-spacing:-.04em;margin:10px 0 6px}
+.amt em{font:italic 400 .6em "Instrument Serif",serif;color:var(--muted);letter-spacing:0}
+.price p{color:var(--soft);font-size:15px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{font-size:13px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line2);color:var(--soft)}
+.hosting{margin-top:16px;color:var(--muted);font-size:14px}
+
+/* booking */
+.book{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.checks{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:14px}
+.checks li{display:flex;gap:12px;color:var(--soft)}
+.checks li::before{content:"";flex:0 0 20px;height:20px;border-radius:50%;margin-top:2px;background:rgba(0,229,160,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.5 2.5L14 7.5' stroke='%2300E5A0' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/20px}
+.picker{border-radius:26px;padding:28px;background:linear-gradient(180deg,#11111A,#0C0C13);box-shadow:inset 0 0 0 1px var(--line2),0 40px 100px -30px rgba(0,229,160,.25)}
+.picker h3{font-size:15px;margin:0 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.picker h3 small{color:var(--muted);font-weight:500;font-size:12px}
+.days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin:0 -2px 22px;scrollbar-width:none;scroll-snap-type:x mandatory}
+.days::-webkit-scrollbar{display:none}
+.day,.slot{appearance:none;border:0;box-shadow:inset 0 0 0 1px var(--line2);background:rgba(255,255,255,.02);color:var(--text);border-radius:14px;cursor:pointer;font:inherit;transition:box-shadow .2s,background .2s,transform .2s var(--ease)}
+.day{flex:0 0 66px;padding:11px 0;text-align:center;scroll-snap-align:start}
+.day small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.day b{display:block;font-size:21px;margin:2px 0}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;min-height:48px;margin-bottom:4px}
+.slot{padding:12px 0;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.day:hover,.slot:hover{box-shadow:inset 0 0 0 1px rgba(0,229,160,.5)}
+.day[aria-checked=true],.slot[aria-checked=true]{box-shadow:inset 0 0 0 1.5px var(--accent);background:rgba(0,229,160,.1)}
+.day:active,.slot:active{transform:scale(.97)}
+.muted{color:var(--muted);font-size:14px;grid-column:1/-1;margin:0}
+.skel{height:44px;border-radius:14px;background:linear-gradient(90deg,rgba(255,255,255,.03),rgba(255,255,255,.07),rgba(255,255,255,.03));background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+label{display:block;font-size:13px;color:var(--soft);margin-bottom:14px;font-weight:500}
+.opt{color:var(--muted);font-weight:400}
+input,textarea{display:block;width:100%;margin-top:6px;background:rgba(0,0,0,.35);border:0;box-shadow:inset 0 0 0 1px var(--line2);border-radius:12px;padding:13px 14px;color:var(--text);font:inherit;font-size:16px;transition:box-shadow .2s}
+input:focus,textarea:focus{outline:0;box-shadow:inset 0 0 0 1.5px var(--accent)}
+textarea{resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.back{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;padding:0;cursor:pointer;margin-bottom:12px}
+.chosen{display:flex;align-items:center;gap:12px;background:rgba(0,229,160,.08);box-shadow:inset 0 0 0 1px rgba(0,229,160,.28);border-radius:14px;padding:13px 15px;font-weight:600;margin:0 0 20px}
+.fine{color:var(--muted);font-size:13px;line-height:1.5}
+.err{color:var(--danger);font-size:14px;margin:12px 0 0}
+.done{text-align:center;padding:24px 4px}
+.done .tick{width:64px;height:64px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:rgba(0,229,160,.14);color:var(--accent);box-shadow:0 0 0 12px rgba(0,229,160,.06)}
+.done h3{font-size:26px;letter-spacing:-.02em;margin:0 0 8px;display:block}
+.done p{color:var(--soft);margin:0 0 8px}
+.preview-tag{display:inline-block;margin-top:10px;font-size:12px;color:#FFB86B;background:rgba(255,184,107,.1);padding:4px 10px;border-radius:999px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* faq */
+.faq{max-width:780px;margin:48px auto 0}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-size:18px;font-weight:600;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-weight:400;font-size:24px;line-height:1;transition:transform .3s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--soft);margin:12px 0 0;max-width:64ch}
+
+/* final */
+.final{margin:140px 0 0;padding:80px 24px;border-radius:32px;text-align:center;position:relative;overflow:hidden;background:radial-gradient(60% 80% at 50% 0%,rgba(0,229,160,.2),transparent 70%),#0B0B12;box-shadow:inset 0 0 0 1px var(--line2)}
+.final h2{margin:0 auto 16px}
+.final .sub{margin:0 auto 30px}
+footer{padding:48px 0 60px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+@media (max-width:900px){
+  .nav-links{display:none}
+  .hero{padding-top:44px}
+  .split,.book,.price-grid{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  .float{display:none}
+  .frame{--tilt:0deg !important}
+  section.block{padding-top:88px}
+  .slots{grid-template-columns:repeat(3,1fr)}
+  .row2{grid-template-columns:1fr}
+  .ev{grid-template-columns:42px 1fr}.ev .who{grid-column:2}.ev span{grid-column:2}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .rv{opacity:1;transform:none}
+  .frame{--tilt:0deg !important}
+}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"></div><div class="grid" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Varo home">
+      <svg viewBox="2 0 20 28" aria-hidden="true"><path d="M11 2L4 14H10L7 26L20 12H13L17 2H11Z" fill="#00E5A0"/></svg>VARO
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#demo">Demo</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="#book">Book a call</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap" id="demo">
+    <span class="pill rv"><b>Frontrunners</b><span class="dot" aria-hidden="true"></span>Taking on new builds for January</span>
+    <h1 class="rv d1">Hire a <span class="serif">system,</span> not another salary.</h1>
+    <p class="lede rv d2">Varo builds custom AI systems for South African businesses. They answer your WhatsApps, send your quotes and keep your records, day and night. Watch the demo, then book a free call.</p>
+    <div class="hero-ctas rv d3">
+      <a class="btn btn-primary" href="#book">Book your free call <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      <button class="btn btn-ghost" type="button" id="watch">Watch the demo</button>
+    </div>
+
+    <div class="stage rv d2">
+      <div class="float f1"><span class="ic" aria-hidden="true">&#9993;</span><div>Quote sent<small>in 3 seconds</small></div></div>
+      <div class="float f2"><span class="ic" aria-hidden="true">&#10003;</span><div>Call booked<small>reminder set for tomorrow</small></div></div>
+      <div class="float f3"><span class="ic" aria-hidden="true">&#9679;</span><div>WhatsApp answered<small>at 22:41, while you slept</small></div></div>
+      <div class="frame" id="frame">
+        <div class="screen">
+          <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>varo · live demo</span></div>
+          <button class="poster" id="poster" type="button" aria-label="Play the Varo demo video">
+            <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+            <span class="poster-cap"><b>See a Varo system run a real business</b> · demo video</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="niches">
+    <p>Built for businesses like</p>
+    <div class="marquee" aria-hidden="true"><div class="track" id="track">
+      <span>Scrap yards</span><span>Law firms</span><span>Clinics</span><span>Mines</span><span>Trades &amp; electricians</span><span>Property</span><span>Logistics</span><span>Dealerships</span>
+    </div></div>
+  </div>
+
+  <section class="block wrap">
+    <div class="split">
+      <div class="rv">
+        <p class="kicker">What it looks like</p>
+        <h2>A day with Varo <span class="serif">running.</span></h2>
+        <p class="sub">Your system works in the background. It answers, quotes, follows up and writes everything down, then tells you what matters.</p>
+      </div>
+      <div class="rv d1">
+        <div class="console" role="img" aria-label="An example feed of tasks a Varo system completes during a day at a scrap yard">
+          <div class="console-top"><span>varo / activity</span><span class="live"><span class="dot"></span>live</span></div>
+          <div class="feed" id="feed"></div>
+        </div>
+        <p class="note">Example day for a scrap yard. Your system is built around your own work.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="how">
+    <p class="kicker rv">How it works</p>
+    <h2 class="rv d1">You only pay for what you <span class="serif">actually use.</span></h2>
+    <div class="cards">
+      <div class="card rv"><div class="num">01</div><h3>A free 30-minute call</h3><p>We learn how your day runs, where the hours go and what keeps slipping through.</p></div>
+      <div class="card rv d1"><div class="num">02</div><h3>Your feature list</h3><p>Within 2 working days you get a list of the features we think you need, each with its own price.</p></div>
+      <div class="card rv d2"><div class="num">03</div><h3>You pick, we build</h3><p>Choose what you want. We build it, set it up on your own server or ours, and keep it running.</p></div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="pricing">
+    <p class="kicker rv">Pricing</p>
+    <h2 class="rv d1">Clear from the <span class="serif">first call.</span></h2>
+    <div class="price-grid">
+      <div class="price hl rv">
+        <small>Build fee</small>
+        <div class="amt">R5,000</div>
+        <p>Paid upfront. Covers the setup, your system's foundation, hosting setup and launch.</p>
+      </div>
+      <div class="price rv d1">
+        <small>Features</small>
+        <div class="amt"><em>priced</em> per feature</div>
+        <p>You see every price before you choose. Nothing you didn't pick.</p>
+      </div>
+      <div class="price rv d2">
+        <small>Running &amp; support</small>
+        <div class="amt">R600<em> /month</em></div>
+        <p>Hosting, updates, fixes and support, so it keeps working.</p>
+      </div>
+    </div>
+    <div class="chips rv">
+      <span class="chip">WhatsApp assistant</span><span class="chip">Bookings &amp; reminders</span><span class="chip">Quotes &amp; invoices</span><span class="chip">Reading slips &amp; documents</span><span class="chip">Live price calculator</span><span class="chip">Lead follow-up</span><span class="chip">Client portal</span><span class="chip">Business brain</span><span class="chip">Daily WhatsApp report</span><span class="chip">AI receptionist</span>
+    </div>
+    <p class="hosting rv">Runs on your own server and domain, or on a Varo address if you don't have one yet.</p>
+  </section>
+
+  <section class="block wrap" id="book">
+    <div class="book">
+      <div class="rv">
+        <p class="kicker">Book your call</p>
+        <h2>Let's find the hours you're <span class="serif">losing.</span></h2>
+        <p class="sub">30 minutes on Google Meet. No obligation, and if nothing on the list is worth it to you, you owe nothing.</p>
+        <ul class="checks">
+          <li>We map where your time and money go each week</li>
+          <li>You see what a system could take off your plate</li>
+          <li>You get a feature list with prices within 2 working days</li>
+        </ul>
+      </div>
+
+      <div class="picker rv d1">
+        <form id="book-form" novalidate>
+          <div id="step-time">
+            <h3>Pick a day</h3>
+            <div class="days" id="days" role="radiogroup" aria-label="Day"></div>
+            <h3>Pick a time <small>South Africa time (SAST)</small></h3>
+            <div class="slots" id="slots" role="radiogroup" aria-label="Time"><p class="muted">Pick a day first.</p></div>
+          </div>
+
+          <div id="step-details" hidden>
+            <button type="button" class="back" id="back">&larr; Change time</button>
+            <p class="chosen" id="chosen"></p>
+            <div class="row2">
+              <label>Your name<input id="f-name" name="name" autocomplete="name" required maxlength="80" /></label>
+              <label>Business name<input id="f-business" name="business" autocomplete="organization" required maxlength="120" /></label>
+            </div>
+            <div class="row2">
+              <label>Email<input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="160" /></label>
+              <label>WhatsApp number<input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="082 123 4567" required maxlength="20" /></label>
+            </div>
+            <label>What takes up the most time in your business? <span class="opt">(optional)</span>
+              <textarea id="f-notes" name="notes" rows="3" maxlength="1000" placeholder="e.g. answering the same WhatsApp questions all day"></textarea>
+            </label>
+            <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label>
+            <p class="fine">We use your details only to set up and follow up on this call.</p>
+            <button type="submit" class="btn btn-primary" id="submit" style="width:100%">Confirm my call <span class="arrow" aria-hidden="true">&rarr;</span></button>
+            <p class="err" id="error" role="alert" hidden></p>
+          </div>
+
+          <div id="step-done" class="done" hidden>
+            <div class="tick" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+            <h3>You're booked.</h3>
+            <p id="done-text"></p>
+            <p class="fine">The invite with your Google Meet link is on its way to your email. Need to move it? Reply to the invite.</p>
+            <span class="preview-tag" id="preview-tag" hidden>Preview: nothing was booked</span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="faq">
+    <p class="kicker rv" style="text-align:center">Questions</p>
+    <h2 class="rv d1" style="text-align:center;margin-inline:auto">Before you <span class="serif">book.</span></h2>
+    <div class="faq rv">
+      <details><summary>What does the R5,000 build fee cover?</summary><p>The work to get your system standing: setting up the foundation, your hosting, your logins and the launch. The features you choose are priced on top, and you see every price before you decide.</p></details>
+      <details><summary>Do I need my own server or website?</summary><p>No. If you already have a server and domain, we run it there and it stays yours. If not, we run it on a Varo address for you.</p></details>
+      <details><summary>How long does a build take?</summary><p>It depends on the features you pick. You'll get a date with your feature list, before you pay anything.</p></details>
+      <details><summary>Does it work in Afrikaans?</summary><p>Yes. Your system can talk to your clients in English, Afrikaans or both.</p></details>
+      <details><summary>What if I only want one thing automated?</summary><p>That's fine. Pick one feature. You can add more later as you see what it saves you.</p></details>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="final rv">
+      <h2>Your next hire doesn't <span class="serif">sleep.</span></h2>
+      <p class="sub">Book a free 30-minute call and see what a Varo system would do for your business.</p>
+      <a class="btn btn-primary" href="#book">Book your free call <span class="arrow" aria-hidden="true">&rarr;</span></a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>&copy; <span id="yr"></span> Varo · varotech.org</span><span>Made in South Africa</span></div></footer>
+
+<script>
+(() => {
+  // ---- Settings -------------------------------------------------------
+  // Paste the Loom share link here when the demo video is ready,
+  // e.g. "https://www.loom.com/share/abc123...". Empty = placeholder.
+  const LOOM_URL = "";
+  const TZ = "Africa/Johannesburg";
+  const DAYS_AHEAD = 14;
+  // ---------------------------------------------------------------------
+
+  const $ = (id) => document.getElementById(id);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  $("yr").textContent = new Date().getFullYear();
+
+  // nav border on scroll
+  const nav = $("nav");
+  addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 10), { passive: true });
+
+  // reveal on scroll
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".rv").forEach((el) => io.observe(el));
+
+  // video frame un-tilts as you scroll to it
+  const frame = $("frame");
+  if (!reduce) {
+    const tilt = () => {
+      const r = frame.getBoundingClientRect();
+      const p = Math.min(Math.max((innerHeight - r.top) / (innerHeight * 0.9), 0), 1);
+      frame.style.setProperty("--tilt", (10 - p * 10).toFixed(2) + "deg");
+    };
+    addEventListener("scroll", tilt, { passive: true }); tilt();
+  }
+
+  // spotlight on cards
+  document.querySelectorAll(".card").forEach((c) => c.addEventListener("pointermove", (e) => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty("--mx", e.clientX - r.left + "px");
+    c.style.setProperty("--my", e.clientY - r.top + "px");
+  }));
+
+  // marquee: duplicate items so it loops seamlessly
+  const track = $("track"); track.innerHTML += track.innerHTML;
+
+  // video: load Loom only when played (keeps the page fast)
+  const poster = $("poster");
+  function play() {
+    const m = LOOM_URL.match(/loom\.com\/(?:share|embed)\/([a-f0-9]+)/i);
+    if (!m) { poster.querySelector(".poster-cap").innerHTML = "<b>Demo video coming soon</b> · book a call to see it live"; return; }
+    const f = document.createElement("iframe");
+    f.src = `https://www.loom.com/embed/${m[1]}?autoplay=1&hide_owner=true&hide_share=true&hide_title=true&hideEmbedTopBar=true`;
+    f.allow = "autoplay; fullscreen"; f.allowFullscreen = true; f.title = "Varo demo video";
+    poster.replaceWith(f);
+  }
+  poster.addEventListener("click", play);
+  $("watch").addEventListener("click", () => { frame.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); setTimeout(play, reduce ? 0 : 500); });
+
+  // example activity feed
+  const EVENTS = [
+    ["06:02", "Mercial", "", "Sent today's copper and brass prices to 38 regular sellers"],
+    ["07:15", "Mercial", "", "Answered 9 WhatsApp questions about what the yard buys"],
+    ["08:40", "Sentinel", "b", "Read 14 weighbridge slips into the daily sheet"],
+    ["09:05", "Mercury", "c", "Quoted a new seller for 1.2 t of mixed steel in 3 seconds"],
+    ["10:30", "Sentinel", "b", "Flagged a slip where the weight and the payout don't match"],
+    ["12:10", "Mercury", "c", "Followed up 4 sellers who asked for prices yesterday"],
+    ["14:45", "Mercial", "", "Booked a collection for Thursday and set a reminder"],
+    ["17:00", "Sentinel", "b", "Sent the owner today's totals: tonnes in, rand out, margin"],
+    ["22:41", "Mercial", "", "Answered a late question about Saturday opening hours"],
+  ];
+  const feed = $("feed"); let i = 0;
+  function push() {
+    const [t, who, cls, txt] = EVENTS[i++ % EVENTS.length];
+    const el = document.createElement("div"); el.className = "ev";
+    el.innerHTML = `<time>${t}</time><b class="who ${cls}">${who}</b><span></span>`;
+    el.querySelector("span").textContent = txt;
+    feed.appendChild(el);
+    while (feed.children.length > 9) feed.firstChild.remove();
+  }
+  for (let k = 0; k < 5; k++) push();
+  if (!reduce) {
+    let timer = null;
+    new IntersectionObserver(([e]) => { clearInterval(timer); if (e.isIntersecting) timer = setInterval(push, 2200); }).observe(feed);
+  }
+
+  // ---- booking --------------------------------------------------------
+  const form = $("book-form");
+  let chosenDay = null, chosenSlot = null, preview = false;
+  const fmt = (d, o) => new Intl.DateTimeFormat("en-ZA", { timeZone: TZ, ...o }).format(d);
+  const ymd = (d) => new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+  const select = (box, btn) => box.querySelectorAll("[role=radio]").forEach((b) => b.setAttribute("aria-checked", String(b === btn)));
+
+  function sampleSlots(day) { // used only when the booking API isn't reachable (preview)
+    const out = [];
+    for (let m = 9 * 60; m + 30 <= 17 * 60; m += 45) {
+      if ((m / 45) % 3 === 1) continue;
+      out.push(new Date(`${day}T${String(m / 60 | 0).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}:00+02:00`).toISOString());
+    }
+    return out;
+  }
+
+  (function renderDays() {
+    const box = $("days"), now = Date.now();
+    for (let n = 1, shown = 0; shown < DAYS_AHEAD && n < 40; n++) {
+      const d = new Date(now + n * 864e5), wd = fmt(d, { weekday: "short" });
+      if (wd === "Sat" || wd === "Sun") continue; shown++;
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "day"; b.setAttribute("role", "radio"); b.setAttribute("aria-checked", "false");
+      b.setAttribute("aria-label", fmt(d, { weekday: "long", day: "numeric", month: "long" }));
+      b.innerHTML = `<small>${wd}</small><b>${fmt(d, { day: "numeric" })}</b><small>${fmt(d, { month: "short" })}</small>`;
+      b.addEventListener("click", () => { select(box, b); chosenDay = ymd(d); loadSlots(chosenDay); });
+      box.appendChild(b);
+    }
+  })();
+
+  async function loadSlots(day) {
+    const box = $("slots");
+    box.innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>';
+    let slots;
+    try {
+      const r = await fetch(`/api/slots?date=${day}`, { headers: { accept: "application/json" } });
+      if (!r.ok || !(r.headers.get("content-type") || "").includes("json")) throw 0;
+      slots = (await r.json()).slots;
+    } catch { preview = true; slots = sampleSlots(day).filter((s) => new Date(s) > Date.now() + 12 * 36e5); }
+    box.innerHTML = "";
+    if (!slots.length) { box.innerHTML = '<p class="muted">No times left on this day. Try another day.</p>'; return; }
+    slots.forEach((iso) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "slot"; b.setAttribute("role", "radio"); b.setAttribute("aria-checked", "false");
+      b.textContent = fmt(new Date(iso), { hour: "2-digit", minute: "2-digit", hour12: false });
+      b.addEventListener("click", () => { select(box, b); chosenSlot = iso; showDetails(); });
+      box.appendChild(b);
+    });
+  }
+
+  const when = () => { const d = new Date(chosenSlot); return `${fmt(d, { weekday: "long", day: "numeric", month: "long" })} at ${fmt(d, { hour: "2-digit", minute: "2-digit", hour12: false })}`; };
+  function showDetails() {
+    $("chosen").textContent = when() + " (SAST)";
+    $("step-time").hidden = true; $("step-details").hidden = false;
+    form.elements.name.focus({ preventScroll: true });
+  }
+  $("back").addEventListener("click", () => { $("step-details").hidden = true; $("step-time").hidden = false; if (chosenDay) loadSlots(chosenDay); });
+
+  form.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const f = form.elements, err = $("error"); err.hidden = true;
+    if (["name", "business", "email", "phone"].some((k) => !f[k].value.trim()) || !f.email.checkValidity()) {
+      err.textContent = "Please fill in your name, business, a valid email and your WhatsApp number."; err.hidden = false; return;
+    }
+    const btn = $("submit"); btn.disabled = true; btn.firstChild.textContent = "Booking… ";
+    try {
+      if (!preview) {
+        const r = await fetch("/api/book", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({
+          start: chosenSlot, name: f.name.value.trim(), business: f.business.value.trim(), email: f.email.value.trim(),
+          phone: f.phone.value.trim(), notes: f.notes.value.trim(), website: f.website.value }) });
+        const data = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(data.error || "Booking failed. Please try another time.");
+        if (data.demo) preview = true;
+      }
+      $("done-text").textContent = `See you ${when()}, ${f.name.value.trim().split(" ")[0]}.`;
+      $("preview-tag").hidden = !preview;
+      $("step-details").hidden = true; $("step-done").hidden = false;
+    } catch (e) {
+      err.textContent = e.message; err.hidden = false; btn.disabled = false; btn.firstChild.textContent = "Confirm my call ";
+    }
+  });
+})();
+</script>
+</body>
+</html>
