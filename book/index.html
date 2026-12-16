@@ -130,7 +130,13 @@ h2 .serif{color:var(--accent)}
 .price p{color:var(--soft);font-size:15px;margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .chip{font-size:13px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line2);color:var(--soft)}
-.hosting{margin-top:16px;color:var(--muted);font-size:14px}
+.hosting{margin-top:16px;color:var(--muted);font-size:14px;max-width:760px}
+.starter{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center;margin-top:16px;border-radius:var(--r);padding:30px;background:rgba(255,255,255,.025);box-shadow:inset 0 0 0 1px var(--line)}
+.starter small{color:var(--accent,#00E5A0);font-size:13px;text-transform:uppercase;letter-spacing:.12em}
+.starter h3{font-size:24px;letter-spacing:-.02em;margin:8px 0 8px}
+.starter p{color:var(--soft);font-size:15px;margin:0}
+.starter .amt{font-size:38px}
+@media (max-width:820px){.starter{grid-template-columns:1fr}}
 
 /* booking */
 .book{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
@@ -290,23 +296,34 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="price hl rv">
         <small>Build fee</small>
         <div class="amt">R5,000</div>
-        <p>Paid upfront. Covers the setup, your system's foundation, hosting setup and launch.</p>
+        <p>Paid upfront to start the work. While we build, you get a guest login to test your system with your own details.</p>
       </div>
       <div class="price rv d1">
         <small>Features</small>
-        <div class="amt"><em>priced</em> per feature</div>
-        <p>You see every price before you choose. Nothing you didn't pick.</p>
+        <div class="amt"><em>paid at</em> go-live</div>
+        <p>Priced one by one, and paid when your system is live and working. Or spread the same total over 3 months.</p>
       </div>
       <div class="price rv d2">
         <small>Running &amp; support</small>
-        <div class="amt">R600<em> /month</em></div>
-        <p>Hosting, updates, fixes and support, so it keeps working.</p>
+        <div class="amt">R950<em> /month</em></div>
+        <p>Hosting, backups, monitoring, updates and up to an hour of changes every month.</p>
+      </div>
+    </div>
+    <div class="starter rv">
+      <div>
+        <small>For trades</small>
+        <h3>The trades starter</h3>
+        <p>Every enquiry gets an instant reply and a follow-up, missed calls get a text back, quotes go out the same day and get chased, and happy clients get asked for a review.</p>
+      </div>
+      <div class="starter-side">
+        <div class="amt">R10,000<em> at go-live</em></div>
+        <p>Plus the R5,000 build fee. If a job leaves you about R3,000, 5 extra jobs cover it. We work it out with your own numbers on the call.</p>
       </div>
     </div>
     <div class="chips rv">
-      <span class="chip">WhatsApp assistant</span><span class="chip">Bookings &amp; reminders</span><span class="chip">Quotes &amp; invoices</span><span class="chip">Reading slips &amp; documents</span><span class="chip">Live price calculator</span><span class="chip">Lead follow-up</span><span class="chip">Client portal</span><span class="chip">Business brain</span><span class="chip">Daily WhatsApp report</span><span class="chip">AI receptionist</span>
+      <span class="chip">Lead follow-up</span><span class="chip">Missed-call text back</span><span class="chip">Quotes &amp; follow-ups</span><span class="chip">Review requests</span><span class="chip">WhatsApp assistant</span><span class="chip">Bookings &amp; reminders</span><span class="chip">Reading slips &amp; documents</span><span class="chip">Live price calculator</span><span class="chip">Client portal</span><span class="chip">Business brain</span><span class="chip">Daily WhatsApp report</span><span class="chip">AI phone receptionist</span>
     </div>
-    <p class="hosting rv">Runs on your own server and domain, or on a Varo address if you don't have one yet.</p>
+    <p class="hosting rv">Messages, AI and calls run from a prepaid wallet you top up, so you only pay for what you use. Runs on a Varo address, or on your own hosting and domain if you prefer. Every feature you've paid for counts in full when you add more.</p>
   </section>
 
   <section class="block wrap" id="book">
@@ -368,6 +385,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <h2 class="rv d1" style="text-align:center;margin-inline:auto">Before you <span class="serif">book.</span></h2>
     <div class="faq rv">
       <details><summary>What does the R5,000 build fee cover?</summary><p>The work to get your system standing: setting up the foundation, your hosting, your logins and the launch. The features you choose are priced on top, and you see every price before you decide.</p></details>
+      <details><summary>Do I pay for features before I see them?</summary><p>No. While we build, you get a guest login to click through your system and try it with your own details. You pay for the features when it goes live, and the AI switches on as soon as they're paid.</p></details>
+      <details><summary>What does R950 a month cover, and what's the wallet?</summary><p>R950 covers hosting, backups, monitoring, updates and up to an hour of changes a month. Messages, AI and phone calls are paid from a prepaid wallet you top up, so a quiet month costs less than a busy one.</p></details>
       <details><summary>Do I need my own server or website?</summary><p>No. If you already have a server and domain, we run it there and it stays yours. If not, we run it on a Varo address for you.</p></details>
       <details><summary>How long does a build take?</summary><p>It depends on the features you pick. You'll get a date with your feature list, before you pay anything.</p></details>
       <details><summary>Does it work in Afrikaans?</summary><p>Yes. Your system can talk to your clients in English, Afrikaans or both.</p></details>
